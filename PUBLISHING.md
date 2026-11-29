@@ -28,7 +28,7 @@ It's written so that a person, or an agent with the right logins, can follow it 
 | PulseMCP | Not possible right now | Submissions paused since 2026-09-03; it will import from the official registry. |
 | mcp.so | Not submitted | Has a Remote Server option. The visible path is a $39 paid listing; a free path isn't confirmed. |
 | MCP Market | Not submitted | Paid only (2026-11-29): $29 via GitHub repo, $69 as Remote MCP. No free path. |
-| Cline MCP marketplace | Draft 2026-11-29 | Issue form filled; owner ticks the two "tested in Cline / stable" boxes and clicks Create. |
+| Cline MCP marketplace | **Submitted** 2026-11-29, in review | [cline/mcp-marketplace#4255](https://github.com/cline/mcp-marketplace/issues/4255). Review is usually a couple of days. |
 | Smithery | Not possible | Stopped taking servers on 2026-10-31 (now a curated, read-only directory). |
 
 Update this table every time something changes.
