@@ -15,7 +15,7 @@ It's written so that a person, or an agent with the right logins, can follow it 
 
 | Place | Status | Last action |
 | --- | --- | --- |
-| Official MCP Registry (`gr.6x7/sparks`) | **Listed**, v1.0.0 | Published 2026-10-22. v1.1.0 is ready; 2026-11-29 an agent couldn't look for the key (blocked), so the owner runs the two commands. |
+| Official MCP Registry (`gr.6x7/sparks`) | **Listed**, v1.1.0 | v1.0.0 published 2026-10-22; v1.1.0 published 2026-11-29 with a new DNS key. |
 | Claude Connectors Directory | **Submitted** 2026-11-25, in review | Owner ticked the policy boxes and submitted. New listings start as Community. |
 | Claude Code plugin (this repo as a marketplace) | Works | Merged 2026-11-25. `/plugin marketplace add 6x7gr/sparks-mcp` |
 | Cursor Marketplace | Not submitted | 2026-11-29: Chrome had no cursor.com session. Owner signs in, then an agent can fill the form. |
@@ -48,8 +48,9 @@ Update this table every time something changes.
 ## 1. Official MCP Registry
 
 - **What it is:** https://registry.modelcontextprotocol.io. Many directories import from it, including Glama, PulseMCP and the GitHub MCP registry, so update it first.
-- **Name:** `gr.6x7/sparks`. A `gr.6x7/*` name must be proven through DNS on `6x7.gr`. The TXT record `v=MCPv1; k=ed25519; p=<public key>` is already in place.
-  The matching private key lives only with the owner. Never commit it.
+- **Name:** `gr.6x7/sparks`. A `gr.6x7/*` name must be proven through DNS on `6x7.gr`. The TXT record `v=MCPv1; k=ed25519; p=<public key>` is already in place (DNS at Papaki; key rotated 2026-11-29).
+  The matching private key lives only with the owner (`~/.mcp-6x7-key.pem` on their Mac). Never commit it.
+  Hex for `--private-key`: `openssl pkey -in ~/.mcp-6x7-key.pem -outform DER | tail -c 32 | xxd -p -c 64`
 - **Check the current listing:** `curl "https://registry.modelcontextprotocol.io/v0/servers?search=gr.6x7/sparks"`
 - **Publish an update.** The `version` in `server.json` must be new; a version can't be published twice.
   ```bash
