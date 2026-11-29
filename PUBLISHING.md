@@ -18,10 +18,10 @@ It's written so that a person, or an agent with the right logins, can follow it 
 | Official MCP Registry (`gr.6x7/sparks`) | **Listed**, v1.1.0 | v1.0.0 published 2026-10-22; v1.1.0 published 2026-11-29 with a new DNS key. |
 | Claude Connectors Directory | **Submitted** 2026-11-25, in review | Owner ticked the policy boxes and submitted. New listings start as Community. |
 | Claude Code plugin (this repo as a marketplace) | Works | Merged 2026-11-25. `/plugin marketplace add 6x7gr/sparks-mcp` |
-| Cursor Marketplace | Not submitted | 2026-11-29: Chrome had no cursor.com session. Owner signs in, then an agent can fill the form. |
-| OpenAI plugin directory (Codex / ChatGPT) | Not submitted | 2026-11-29: platform.openai.com signed out; the only remembered account is a work one, so don't use it. Needs the right owner account, identity verification, demo video, domain token route. |
+| Cursor Marketplace | Form filled 2026-11-29 | Agent filled every field (org 6x7, handle @6x7, help@6x7.gr); owner presses Submit (accepts Publisher Terms). |
+| OpenAI plugin directory (Codex / ChatGPT) | Blocked on identity verification | 2026-11-29: signed in to the 6x7 org; upload needs the owner to finish identity verification first (Settings → Organization → Verifications). Zip is ready from this repo. |
 | Grok (xAI) | No public catalog submission | Users add Sparks as a custom connector. |
-| Glama connectors | **Listed** | https://glama.ai/mcp/connectors/gr.6x7/sparks (imported from the registry). Not claimed yet: the claim needs the owner's own GitHub sign-in on Glama. |
+| Glama connectors | **Listed**, claim in progress | https://glama.ai/mcp/connectors/gr.6x7/sparks. Claim via DNS TXT `_glama-claim.6x7.gr` (value from the claim dialog) at Papaki, then "Check DNS record". |
 | awesome-remote-mcp-servers (punkpeye) | PR open | [punkpeye/awesome-remote-mcp-servers#5852](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/5852), 2026-11-25. Repo starred and title fast-tracked 2026-11-29. |
 | awesome-mcp-servers (appcypher) | Not possible | The repo is archived (read-only). |
 | mcpservers.org (wong2 list) | **Submitted** 2026-11-25, in review | Free plan, review within 2 weeks. |
