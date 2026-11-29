@@ -15,18 +15,20 @@ It's written so that a person, or an agent with the right logins, can follow it 
 
 | Place | Status | Last action |
 | --- | --- | --- |
-| Official MCP Registry (`gr.6x7/sparks`) | **Listed**, v1.0.0 | Published 2026-10-22. v1.1.0 is ready to publish. |
+| Official MCP Registry (`gr.6x7/sparks`) | **Listed**, v1.0.0 | Published 2026-10-22. v1.1.0 is ready; 2026-11-29 an agent couldn't look for the key (blocked), so the owner runs the two commands. |
 | Claude Connectors Directory | **Submitted** 2026-11-25, in review | Owner ticked the policy boxes and submitted. New listings start as Community. |
 | Claude Code plugin (this repo as a marketplace) | Works | Merged 2026-11-25. `/plugin marketplace add 6x7gr/sparks-mcp` |
-| Cursor Marketplace | Not submitted | Needs the owner signed in at cursor.com first. |
-| OpenAI plugin directory (Codex / ChatGPT) | Not submitted | Needs owner sign-in, org identity verification, a demo video and a domain-check route. |
+| Cursor Marketplace | Not submitted | 2026-11-29: Chrome had no cursor.com session. Owner signs in, then an agent can fill the form. |
+| OpenAI plugin directory (Codex / ChatGPT) | Not submitted | 2026-11-29: platform.openai.com signed out; the only remembered account is a work one, so don't use it. Needs the right owner account, identity verification, demo video, domain token route. |
 | Grok (xAI) | No public catalog submission | Users add Sparks as a custom connector. |
-| Glama connectors | **Listed** | https://glama.ai/mcp/connectors/gr.6x7/sparks (imported from the registry). Not claimed yet. |
-| awesome-remote-mcp-servers (punkpeye) | PR open | [punkpeye/awesome-remote-mcp-servers#5852](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/5852), 2026-11-25. |
+| Glama connectors | **Listed** | https://glama.ai/mcp/connectors/gr.6x7/sparks (imported from the registry). Not claimed yet: the claim needs the owner's own GitHub sign-in on Glama. |
+| awesome-remote-mcp-servers (punkpeye) | PR open | [punkpeye/awesome-remote-mcp-servers#5852](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/5852), 2026-11-25. Repo starred and title fast-tracked 2026-11-29. |
 | awesome-mcp-servers (appcypher) | Not possible | The repo is archived (read-only). |
 | mcpservers.org (wong2 list) | **Submitted** 2026-11-25, in review | Free plan, review within 2 weeks. |
 | PulseMCP | Not possible right now | Submissions paused since 2026-09-03; it will import from the official registry. |
 | mcp.so | Not submitted | Has a Remote Server option. The visible path is a $39 paid listing; a free path isn't confirmed. |
+| MCP Market | Not submitted | Paid only (2026-11-29): $29 via GitHub repo, $69 as Remote MCP. No free path. |
+| Cline MCP marketplace | Draft 2026-11-29 | Issue form filled; owner ticks the two "tested in Cline / stable" boxes and clicks Create. |
 | Smithery | Not possible | Stopped taking servers on 2026-10-31 (now a curated, read-only directory). |
 
 Update this table every time something changes.
@@ -176,6 +178,26 @@ These are plain web forms. Use the same name, one-liner, URL and icon as the Cla
 | mcp.so | https://mcp.so/submit | Choose **Remote Server**. Shows a $39 paid option; don't pay without the owner's OK. |
 | Smithery | — | Stopped taking servers on 2026-10-31. |
 
+## 11. awesome-remote-mcp-servers: getting the PR merged
+
+- The account that opened the PR must star the repo: `gh api -X PUT user/starred/punkpeye/awesome-remote-mcp-servers`.
+- Agent-opened PRs can add ` 🤖🤖🤖` to the PR title to opt into fast-track.
+- CI adds labels (`endpoint-ok`, `has-connector`). If a label disagrees with the entry, fix the entry.
+- Merge time (last 100 merged PRs, 2026-11-29): median about 43 hours, 90% within about 90 hours. The queue had 200+ open PRs.
+
+## 12. Cline MCP marketplace
+
+- **Where:** https://github.com/cline/mcp-marketplace/issues/new?template=mcp-server-submission.yml
+- **Fields:** repo URL `https://github.com/6x7gr/sparks-mcp`; a 400×400 PNG logo; Additional information:
+  "Remote OAuth MCP server for the Sparks idea notebook: find, capture and organize notes, projects and subtasks. No install needed, no delete tool."
+- **Logo upload by an agent:** the form has no file input. Fetch `https://raw.githubusercontent.com/6x7gr/sparks-mcp/main/assets/logo.png` in the page,
+  resize it to 400×400 on a canvas, and send it to the logo textarea as a `drop` event. GitHub then inserts the uploaded image link.
+- **Owner only:** two required boxes say the server was tested in Cline from the README and is stable. Try Sparks in Cline, tick both, then click Create.
+
+## 13. MCP Market
+
+- https://mcpmarket.com/submit has no free option (checked 2026-11-29): $29 for a GitHub repo, $69 for a Remote MCP. Skip it unless the owner wants to pay.
+
 ## Notes for agents repeating this
 
 - From a cloud sandbox you can usually reach only GitHub and the MCP Registry. Most directory sites, and `sparks.6x7.gr` itself, are blocked there,
@@ -185,3 +207,5 @@ These are plain web forms. Use the same name, one-liner, URL and icon as the Cla
 - Never put private keys, passwords or reviewer credentials in this repo.
 - On the owner's Mac (2026-11-25), an agent could fill every form, sign in to Sparks with the email code, and open the awesome-list PR.
   Ticking policy acknowledgments and pressing a public form's final Submit were blocked for the agent, so leave those clicks to the owner.
+- On 2026-11-29 the agent's safety check also blocked searching the Mac for the registry private key, and signing in to a site (Glama) with GitHub.
+  Plan for the owner to run `mcp-publisher login` and to do new sign-ins themselves.
