@@ -18,15 +18,17 @@ It's written so that a person, or an agent with the right logins, can follow it 
 | Official MCP Registry (`gr.6x7/sparks`) | **Listed**, v1.0.0 | Published 2026-10-22. v1.1.0 is ready to publish. |
 | Claude Connectors Directory | **Submitted** 2026-11-25, in review | Owner ticked the policy boxes and submitted. New listings start as Community. |
 | Claude Code plugin (this repo as a marketplace) | Works | Merged 2026-11-25. `/plugin marketplace add 6x7gr/sparks-mcp` |
-| Cursor Marketplace | Not submitted | Needs the owner signed in at cursor.com first. |
-| OpenAI plugin directory (Codex / ChatGPT) | Not submitted | Needs owner sign-in, org identity verification, a demo video and a domain-check route. |
+| Cursor Marketplace | Not submitted | 2026-11-29: Chrome had no Cursor sign-in, so the owner needs to sign in and submit. |
+| OpenAI plugin directory (Codex / ChatGPT) | Not submitted | 2026-11-29: signed out; needs the owner's account, identity verification, domain token, test cases, demo video and reviewer credentials. |
 | Grok (xAI) | No public catalog submission | Users add Sparks as a custom connector. |
-| Glama connectors | **Listed** | https://glama.ai/mcp/connectors/gr.6x7/sparks (imported from the registry). Not claimed yet. |
-| awesome-remote-mcp-servers (punkpeye) | PR open | [punkpeye/awesome-remote-mcp-servers#5852](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/5852), 2026-11-25. |
+| Glama connectors | **Listed** | https://glama.ai/mcp/connectors/gr.6x7/sparks. Not claimed; the agent's GitHub sign-in was blocked, so the owner claims it. |
+| awesome-remote-mcp-servers (punkpeye) | PR open, CI green | [#5852](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/5852). Starred the repo and added 🤖🤖🤖 to the title on 2026-11-29. Labels endpoint-ok and has-connector. Median merge is about 2 days. |
 | awesome-mcp-servers (appcypher) | Not possible | The repo is archived (read-only). |
 | mcpservers.org (wong2 list) | **Submitted** 2026-11-25, in review | Free plan, review within 2 weeks. |
 | PulseMCP | Not possible right now | Submissions paused since 2026-09-03; it will import from the official registry. |
 | mcp.so | Not submitted | Has a Remote Server option. The visible path is a $39 paid listing; a free path isn't confirmed. |
+| MCP Market | Skipped | Paid only ($29 repo, $69 remote), checked 2026-11-29. |
+| Cline MCP marketplace | Issue drafted 2026-11-29 | The owner ticks the "tested in Cline" and "stable" boxes and creates it. |
 | Smithery | Not possible | Stopped taking servers on 2026-10-31 (now a curated, read-only directory). |
 
 Update this table every time something changes.
@@ -177,6 +179,8 @@ These are plain web forms. Use the same name, one-liner, URL and icon as the Cla
 | Smithery | — | Stopped taking servers on 2026-10-31. |
 
 ## Notes for agents repeating this
+
+- For any other connector, follow the generic playbook in [docs/PUBLISH-ANY-MCP-CONNECTOR.md](docs/PUBLISH-ANY-MCP-CONNECTOR.md).
 
 - From a cloud sandbox you can usually reach only GitHub and the MCP Registry. Most directory sites, and `sparks.6x7.gr` itself, are blocked there,
   and access may be limited to the Sparks repos, so you can't open PRs on other people's repos. In that case,
