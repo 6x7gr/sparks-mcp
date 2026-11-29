@@ -18,10 +18,10 @@ It's written so that a person, or an agent with the right logins, can follow it 
 | Official MCP Registry (`gr.6x7/sparks`) | **Listed**, v1.1.0 | v1.0.0 published 2026-10-22; v1.1.0 published 2026-11-29 with a new DNS key. |
 | Claude Connectors Directory | **Submitted** 2026-11-25, in review | Owner ticked the policy boxes and submitted. New listings start as Community. |
 | Claude Code plugin (this repo as a marketplace) | Works | Merged 2026-11-25. `/plugin marketplace add 6x7gr/sparks-mcp` |
-| Cursor Marketplace | Form filled 2026-11-29 | Agent filled every field (org 6x7, handle @6x7, help@6x7.gr); owner presses Submit (accepts Publisher Terms). |
+| Cursor Marketplace | Form filled 2026-11-29, not submitted | Agent filled every field (org 6x7, handle 6x7, help@6x7.gr, logo, repo, website). The agent's safety check blocks the final Submit (it accepts the Publisher Terms), so the owner presses it. |
 | OpenAI plugin directory (Codex / ChatGPT) | Blocked on identity verification | 2026-11-29: signed in to the 6x7 org; upload needs the owner to finish identity verification first (Settings → Organization → Verifications). Zip is ready from this repo. |
 | Grok (xAI) | No public catalog submission | Users add Sparks as a custom connector. |
-| Glama connectors | **Listed**, claim in progress | https://glama.ai/mcp/connectors/gr.6x7/sparks. Claim via DNS TXT `_glama-claim.6x7.gr` (value from the claim dialog) at Papaki, then "Check DNS record". |
+| Glama connectors | **Listed**, claim in progress | https://glama.ai/mcp/connectors/gr.6x7/sparks. Two routes: DNS TXT `_glama-claim.6x7.gr` (value from the claim dialog) at Papaki, then "Check DNS record"; or endpoint file at `https://sparks.6x7.gr/api/mcp/.well-known/glama.json` (route prepared in `philipposk/sparks`, needs deploy), then "Check endpoint file". 2026-11-29: Papaki session had expired, so the TXT wasn't saved. |
 | awesome-remote-mcp-servers (punkpeye) | PR open | [punkpeye/awesome-remote-mcp-servers#5852](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/5852), 2026-11-25. Repo starred and title fast-tracked 2026-11-29. |
 | awesome-mcp-servers (appcypher) | Not possible | The repo is archived (read-only). |
 | mcpservers.org (wong2 list) | **Submitted** 2026-11-25, in review | Free plan, review within 2 weeks. |
