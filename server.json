@@ -5,7 +5,7 @@
   "description": "Your Sparks idea notebook: find, capture and organize notes, projects and subtasks. No delete tool.",
   "websiteUrl": "https://sparks.6x7.gr/help/connect-agent",
   "repository": { "url": "https://github.com/6x7gr/sparks-mcp", "source": "github" },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "icons": [
     { "src": "https://sparks.6x7.gr/logo.png", "mimeType": "image/png", "sizes": ["512x512"] },
     { "src": "https://sparks.6x7.gr/logo.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
