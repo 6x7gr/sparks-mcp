@@ -1,6 +1,6 @@
 {
   "name": "sparks",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Find, capture and organize notes, projects and subtasks in your Sparks idea notebook. No delete tool.",
   "author": { "name": "6x7", "email": "help@6x7.gr", "url": "https://sparks.6x7.gr" },
   "homepage": "https://sparks.6x7.gr",
@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "Sparks",
     "shortDescription": "Your idea notebook",
-    "longDescription": "Sparks is an idea notebook. This plugin lets Codex find, read, create and organize your notes, projects and subtasks, mark things done, and pick up notes you send to your agent. It signs in with OAuth and never deletes anything.",
+    "longDescription": "Sparks is an idea notebook. This plugin lets Codex find, read, create and organize your notes, projects and subtasks, mark things done, and pick up notes you send to your agent. It signs in with OAuth and has no delete tool; it can change or clear a note's text, and earlier versions stay in the note's history.",
     "developerName": "6x7",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],

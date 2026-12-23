@@ -15,7 +15,7 @@ It's written so that a person, or an agent with the right logins, can follow it 
 
 | Place | Status | Last action |
 | --- | --- | --- |
-| Official MCP Registry (`gr.6x7/sparks`) | **Listed**, v1.1.0 | v1.0.0 published 2026-10-22; v1.1.0 published 2026-11-29 with a new DNS key. |
+| Official MCP Registry (`gr.6x7/sparks`) | **Listed**, v1.1.0 | v1.0.0 published 2026-10-22; v1.1.0 published 2026-11-29 with a new DNS key. v1.2.0 is prepared in `server.json`, not published yet. |
 | Claude Connectors Directory | **Submitted** 2026-11-25, in review | Owner ticked the policy boxes and submitted. New listings start as Community. |
 | Claude Code plugin (this repo as a marketplace) | Works | Merged 2026-11-25. `/plugin marketplace add 6x7gr/sparks-mcp` |
 | Cursor Marketplace | Form filled 2026-11-29, not submitted | Agent filled every field (org 6x7, handle 6x7, help@6x7.gr, logo, repo, website). The agent's safety check blocks the final Submit (it accepts the Publisher Terms), so the owner presses it. |
@@ -36,8 +36,10 @@ Update this table every time something changes.
 ## Before any submission: the release checklist
 
 1. Compare the tools in `philipposk/sparks` `src/lib/mcp/server.ts` with the tool table in `README.md`, and fix any differences.
-2. Copy `docs/agent-skill/connect-to-sparks/SKILL.md` from `philipposk/sparks` to `skills/connect-to-sparks/SKILL.md`.
-3. Bump `version` in all of these files, keeping them the same: `server.json`, `.cursor-plugin/plugin.json`,
+2. Copy `docs/agent-skill/connect-to-sparks/SKILL.md` from `philipposk/sparks` to `skills/connect-to-sparks/SKILL.md`,
+   and `docs/agent-skill/work-through-notes/SKILL.md` to `skills/work-through-notes/SKILL.md`. Do it after every change to them:
+   an old copy gives plugin users old rules.
+3. Bump `version` in all of these files, keeping them the same (and `src/lib/mcp/version.mjs` in `philipposk/sparks`): `server.json`, `.cursor-plugin/plugin.json`,
    `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `.codex-plugin/plugin.json`.
 4. Run `claude plugin validate .`. It must pass with nothing to report.
 5. Check every manifest with `python3 -m json.tool <file>`. Keep the `server.json` description at 100 characters or fewer.
@@ -89,7 +91,7 @@ Field values to paste:
 | --- | --- |
 | Name (≤100) | Sparks |
 | One-liner (≤200) | Capture and organize ideas in your Sparks notebook. |
-| Description (≤2000) | Sparks is an idea notebook. This connector lets Claude find, read, create and organize your notes, projects and subtasks, mark things done, and pick up notes you send to your agent. It signs in with OAuth and never deletes anything. |
+| Description (≤2000) | Sparks is an idea notebook. This connector lets Claude find, read, create and organize your notes, projects and subtasks, mark things done, and pick up notes you send to your agent. It signs in with OAuth and has no delete tool; it can change or clear a note's text, and earlier versions stay in the note's history. |
 | Categories (1–5) | Productivity (the form has no Notes category) |
 | Server URL | https://sparks.6x7.gr/api/mcp |
 | Auth | OAuth 2.1 (PKCE S256, DCR, refresh tokens), scope `mcp` |

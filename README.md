@@ -30,18 +30,18 @@ More: <https://sparks.6x7.gr/help/connect-agent>
 | Tool | What it does | Annotations |
 | --- | --- | --- |
 | `list_projects` | Your projects with note counts | read-only |
-| `list_notes` | Search and filter notes (project, tag, text, done, on hold, sent to agent, updated since) | read-only |
+| `list_notes` | Search and filter notes (project, tag, text, done, on hold, sent to agent, updated since), one page at a time with a cursor | read-only |
 | `get_note` | One note with its projects, full subtask tree, `on_hold` and the latest Send to agent job | read-only |
 | `create_note` | Create a note (Inbox or a project) | write, non-destructive |
-| `update_note` | Change title, body, tags, done, pinned, due date, urgency, project | write, idempotent |
+| `update_note` | Change or clear title, body, tags, done, pinned, due date, urgency, project (earlier text stays in the note's history) | write, idempotent |
 | `add_subtask` | Add a subtask (up to 4 levels) | write, non-destructive |
 | `mark_done` | Mark a note or subtask done / not done | write, idempotent |
 | `add_note_to_project` | File a note under a project too | write, idempotent |
 | `set_agent_run` | Report a Send to agent job as done or failed | write, idempotent |
 | `get_agent_connection_status` | Which Send to agent targets are set up | read-only |
-| `set_agent_webhook` | Register a webhook, or a poll inbox for local agents, that Sparks uses on Send to agent | write, idempotent |
+| `set_agent_webhook` | Register a webhook, or a poll inbox for local agents, that Sparks uses on Send to agent. Never changes one the user already has | write, not idempotent, open world |
 
-All tools have `openWorldHint: false`. Notes tagged `#hold` or `#dont-build` come back with `on_hold: true`: agents read them but don't build them.
+All tools have `openWorldHint: false`, except `set_agent_webhook`, which registers an address outside Sparks. Notes tagged `#hold` or `#dont-build` come back with `on_hold: true`: agents read them but don't build them.
 
 **Linking notes:** every note has a `url` (`https://sparks.6x7.gr/notes/<id>`) in `list_notes`, `get_note` and write results. Whenever an agent mentions another Sparks note, in a note body, a subtask or its reply to the user, it puts that note's url next to the title (`[title](url)` in chat, the bare url in note text, which Sparks shows as a link). Never refer to a note by its title alone.
 
@@ -57,6 +57,7 @@ In Sparks, a note's menu can send it to your agent. Agents that opt in (`accepts
 - `PUBLISHING.md`: where Sparks is listed and how to submit or update each listing
 - `mcp.json`: remote MCP server config
 - `skills/connect-to-sparks/`: setup skill for agents
+- `skills/work-through-notes/`: "do all <project> from Sparks" skill
 - `server.json`: [MCP Registry](https://registry.modelcontextprotocol.io) entry (`gr.6x7/sparks`)
 
 ## Privacy, terms and support
